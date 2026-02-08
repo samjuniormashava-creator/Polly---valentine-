@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Dad ❤️</title>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<style>
+
+/* ===== DESIGN ===== */
+
+body {
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(to right,#020024,#090979,#00d4ff);
+  color:white;
+  text-align:center;
+}
+
+.container {
+  padding:20px;
+}
+
+button {
+  padding:10px 20px;
+  margin:5px;
+  border:none;
+  border-radius:10px;
+  background:gold;
+  cursor:pointer;
+}
+
+button:hover {
+  background:orange;
+}
+
+input, textarea {
+  width:90%;
+  padding:10px;
+  border-radius:8px;
+  margin:5px;
+}
+
+.section {
+  display:none;
+  margin-top:20px;
+}
+
+img {
+  width:100px;
+  border-radius:8px;
+  margin:5px;
+}
+
+#slide img {
+  width:300px;
+  border-radius:15px;
+}
+
+.login-box {
+  margin-top:100px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOGIN -->
+<div class="login-box" id="login">
+
+<h2>🔐 Private Login</h2>
+
+<input id="pass" type="<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Dad ❤️</title>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<style>
+
+/* ===== DESIGN ===== */
+
+body {
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(to right,#020024,#090979,#00d4ff);
+  color:white;
+  text-align:center;
+}
+
+.container {
+  padding:20px;
+}
+
+button {
+  padding:10px 20px;
+  margin:5px;
+  border:none;
+  border-radius:10px;
+  background:gold;
+  cursor:pointer;
+}
+
+button:hover {
+  background:orange;
+}
+
+input, textarea {
+  width:90%;
+  padding:10px;
+  border-radius:8px;
+  margin:5px;
+}
+
+.section {
+  display:none;
+  margin-top:20px;
+}
+
+img {
+  width:100px;
+  border-radius:8px;
+  margin:5px;
+}
+
+#slide img {
+  width:300px;
+  border-radius:15px;
+}
+
+.login-box {
+  margin-top:100px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOGIN -->
+<div class="login-box" id="login">
+
+<h2>🔐 Private Login</h2>
+
+<input id="pass" type="password" placeholder="Password">
+<br>
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+</div>
+
+<!-- MAIN -->
+<div class="container" id="main" style="display:none;">
+
+<h1>🎉 Happy Belated Birthday Dad ❤️</h1>
+<p>You are my hero forever</p>
+
+<button onclick="openTab('letters')">💌 Letters</button>
+<button onclick="openTab('voice')">🎤 Voice</button>
+<button onclick="openTab('memories')">📸 Memories</button>
+<button onclick="share()">📱 WhatsApp</button>
+
+<!-- LETTERS -->
+<div class="section" id="letters">
+
+<h2>Daily Letters 💌</h2>
+
+<textarea id="letterText"
+placeholder="Write a letter..."></textarea>
+
+<br>
+<button onclick="saveLetter()">Save</button>
+
+<div id="allLetters"></div>
+
+</div>
+
+<!-- VOICE -->
+<div class="section" id="voice">
+
+<h2>Voice Messages 🎤</h2>
+
+<button onclick="startRec()">Start</button>
+<button onclick="stopRec()">Stop</button>
+
+<br><br>
+
+<audio id="play" controls></audio>
+
+</div>
+
+<!-- MEMORIES -->
+<div class="section" id="memories">
+
+<h2>Our Memories 📸</h2>
+
+<input type="file" multiple accept="image/*"
+onchange="addPhoto(event)">
+
+<div id="gallery"></div>
+
+<br>
+<button onclick="slideshow()">▶️ Play Video</button>
+
+<div id="slide"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ===== FIREBASE CONFIG (PASTE YOURS HERE) ===== */
+
+const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  databaseURL: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  storageBucket: "PASTE_HERE",
+  messagingSenderId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+
+/* ===== LOGIN ===== */
+
+const PASSWORD = "dad2026"; // CHANGE THIS
+
+function login(){
+
+  let p = document.getElementById("pass").value;
+
+  if(p === PASSWORD){
+
+    document.getElementById("login").style.display="none";
+    document.getElementById("main").style.display="block";
+
+  } else {
+
+    document.getElementById("msg").innerText="Wrong password ❌";
+
+  }
+}
+
+/* ===== NAVIGATION ===== */
+
+function openTab(id){
+
+  document.querySelectorAll('.section')
+  .forEach(s=>s.style.display="none");
+
+  document.getElementById(id).style.display="block";
+}
+
+/* ===== LETTERS ===== */
+
+function saveLetter(){
+
+  let text = document.getElementById("letterText").value;
+
+  if(text==="") return;
+
+  let data = {
+    msg:text,
+    date:new Date().toDateString()
+  };
+
+  db.ref("letters").push(data);
+
+  document.getElementById("letterText").value="";
+
+}
+
+db.ref("letters").on("value", snap=>{
+
+  let box = document.getElementById("allLetters");
+
+  box.innerHTML="";
+
+  snap.forEach(s=>{
+
+    let d = s.val();
+
+    box.innerHTML += `
+    <p><b>${d.date}</b><br>${d.msg}</p><hr>`;
+  });
+});
+
+
+/* ===== VOICE ===== */
+
+let recorder;
+let audioChunks=[];
+
+navigator.mediaDevices.getUserMedia({audio:true})
+.then(stream=>{
+
+  recorder = new MediaRecorder(stream);
+
+  recorder.ondataavailable = e=>{
+    audioChunks.push(e.data);
+  };
+
+  recorder.onstop = ()=>{
+
+    let blob = new Blob(audioChunks);
+
+    let url = URL.createObjectURL(blob);
+
+    document.getElementById("play").src = url;
+
+    audioChunks=[];
+  };
+
+});
+
+function startRec(){
+  recorder.start();
+}
+
+function stopRec(){
+  recorder.stop();
+}
+
+
+/* ===== MEMORIES ===== */
+
+let pics=[];
+
+function addPhoto(e){
+
+  for(let f of e.target.files){
+
+    let r = new FileReader();
+
+    r.onload=()=>{
+
+      pics.push(r.result);
+
+      let i=document.createElement("img");
+
+      i.src=r.result;
+
+      document.getElementById("gallery").appendChild(i);
+    };
+
+    r.readAsDataURL(f);
+  }
+}
+
+
+/* ===== SLIDESHOW ===== */
+
+function slideshow(){
+
+  if(pics.length==0) return;
+
+  let i=0;
+
+  let box=document.getElementById("slide");
+
+  box.innerHTML="";
+
+  let img=document.createElement("img");
+
+  box.appendChild(img);
+
+  setInterval(()=>{
+
+    img.src=pics[i];
+
+    i++;
+
+    if(i>=pics.length) i=0;
+
+  },2000);
+}
+
+
+/* ===== WHATSAPP ===== */
+
+function share(){
+
+  let msg = "Hi Dad ❤️ I made this website for you";
+
+  let url = window.location.href;
+
+  let link =
+  `https://wa.me/?text=${encodeURIComponent(msg+" "+url)}`;
+
+  window.open(link);
+}
+
+</script>
+
+</body>
+</html>
+" placeholder="Password">
+<br>
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+</div>
+
+<!-- MAIN -->
+<div class="container" id="main" style="display:none;">
+
+<h1>🎉 Happy Belated Birthday Dad ❤️</h1>
+<p>You are my hero forever</p>
+
+<button onclick="openTab('letters')">💌 Letters</button>
+<button onclick="openTab('voice')">🎤 Voice</button>
+<button onclick="openTab('memories')">📸 Memories</button>
+<button onclick="share()">📱 WhatsApp</button>
+
+<!-- LETTERS -->
+<div class="section" id="letters">
+
+<h2>Daily Letters 💌</h2>
+
+<textarea id="letterText"
+placeholder="Write a letter..."></textarea>
+
+<br>
+<button onclick="saveLetter()">Save</button>
+
+<div id="allLetters"></div>
+
+</div>
+
+<!-- VOICE -->
+<div class="section" id="voice">
+
+<h2>Voice Messages 🎤</h2>
+
+<button onclick="startRec()">Start</button>
+<button onclick="stopRec()">Stop</button>
+
+<br><br>
+
+<audio id="play" controls></audio>
+
+</div>
+
+<!-- MEMORIES -->
+<div class="section" id="memories">
+
+<h2>Our Memories 📸</h2>
+
+<input type="file" multiple accept="image/*"
+onchange="addPhoto(event)">
+
+<div id="gallery"></div>
+
+<br>
+<button onclick="slideshow()">▶️ Play Video</button>
+
+<div id="slide"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ===== FIREBASE CONFIG (PASTE YOURS HERE) ===== */
+
+const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  databaseURL: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  storageBucket: "PASTE_HERE",
+  messagingSenderId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+
+/* ===== LOGIN ===== */
+
+const PASSWORD = "dad2026"; // CHANGE THIS
+
+function login(){
+
+  let p = document.getElementById("pass").value;
+
+  if(p === PASSWORD){
+
+    document.getElementById("login").style.display="none";
+    document.getElementById("main").style.display="block";
+
+  } else {
+
+    document.getElementById("msg").innerText="Wrong password ❌";
+
+  }
+}
+
+/* ===== NAVIGATION ===== */
+
+function openTab(id){
+
+  document.querySelectorAll('.section')
+  .forEach(s=>s.style.display="none");
+
+  document.getElementById(id).style.display="block";
+}
+
+/* ===== LETTERS ===== */
+
+function saveLetter(){
+
+  let text = document.getElementById("letterText").value;
+
+  if(text==="") return;
+
+  let data = {
+    msg:text,
+    date:new Date().toDateString()
+  };
+
+  db.ref("letters").push(data);
+
+  document.getElementById("letterText").value="";
+
+}
+
+db.ref("letters").on("value", snap=>{
+
+  let box = document.getElementById("allLetters");
+
+  box.innerHTML="";
+
+  snap.forEach(s=>{
+
+    let d = s.val();
+
+    box.innerHTML += `
+    <p><b>${d.date}</b><br>${d.msg}</p><hr>`;
+  });
+});
+
+
+/* ===== VOICE ===== */
+
+let recorder;
+let audioChunks=[];
+
+navigator.mediaDevices.getUserMedia({audio:true})
+.then(stream=>{
+
+  recorder = new MediaRecorder(stream);
+
+  recorder.ondataavailable = e=>{
+    audioChunks.push(e.data);
+  };
+
+  recorder.onstop = ()=>{
+
+    let blob = new Blob(audioChunks);
+
+    let url = URL.createObjectURL(blob);
+
+    document.getElementById("play").src = url;
+
+    audioChunks=[];
+  };
+
+});
+
+function startRec(){
+  recorder.start();
+}
+
+function stopRec(){
+  recorder.stop();
+}
+
+
+/* ===== MEMORIES ===== */
+
+let pics=[];
+
+function addPhoto(e){
+
+  for(let f of e.target.files){
+
+    let r = new FileReader();
+
+    r.onload=()=>{
+
+      pics.push(r.result);
+
+      let i=document.createElement("img");
+
+      i.src=r.result;
+
+      document.getElementById("gallery").appendChild(i);
+    };
+
+    r.readAsDataURL(f);
+  }
+}
+
+
+/* ===== SLIDESHOW ===== */
+
+function slideshow(){
+
+  if(pics.length==0) return;
+
+  let i=0;
+
+  let box=document.getElementById("slide");
+
+  box.innerHTML="";
+
+  let img=document.createElement("img");
+
+  box.appendChild(img);
+
+  setInterval(()=>{
+
+    img.src=pics[i];
+
+    i++;
+
+    if(i>=pics.length) i=0;
+
+  },2000);
+}
+
+
+/* ===== WHATSAPP ===== */
+
+function share(){
+
+  let msg = "Hi Dad ❤️ I made this website for you";
+
+  let url = window.location.href;
+
+  let link =
+  `https://wa.me/?text=${encodeURIComponent(msg+" "+url)}`;
+
+  window.open(link);
+}
+
+</script>
+
+</body>
+</html>
